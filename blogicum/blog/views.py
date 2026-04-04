@@ -45,10 +45,9 @@ def category_posts(request, category_slug):
         is_published=True
     )
 
-    posts = Post.objects.select_related(
+    posts = category.posts.select_related(
         'category', 'location', 'author'
     ).filter(
-        category=category,
         is_published=True,
         pub_date__lte=now,
         category__is_published=True
